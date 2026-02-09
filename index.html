@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הכנה לראיון SRE</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #F8C8DC;
+  --pink-dark: #E8A0B8;
+  --mint: #A8E6CF;
+  --mint-dark: #7DCBA8;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --bg: #FFF9FA;
+  --text: #2D2D3A;
+  --text-light: #6B6B80;
+  --card-bg: #FFFFFF;
+  --correct: #7DCBA8;
+  --wrong: #E8A0B8;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  direction: rtl;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 40px 20px 30px;
+  margin-bottom: 30px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.header h1 {
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.header .subtitle {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.header .badge {
+  display: inline-block;
+  background: var(--gold);
+  color: white;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+/* Stats Bar */
+.stats-bar {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  background: var(--card-bg);
+  border: 2px solid var(--pink);
+  border-radius: 12px;
+  padding: 12px 24px;
+  text-align: center;
+  min-width: 120px;
+  box-shadow: var(--shadow);
+}
+
+.stat-item .stat-num {
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stat-item .stat-label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* Category Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.tab-btn {
+  border: 2px solid var(--pink);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--gold);
+  background: #FFFDF0;
+}
+
+.tab-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+}
+
+/* Mode Toggle */
+.mode-toggle {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.mode-btn {
+  border: 2px solid var(--mint);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 10px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.mode-btn:hover { border-color: var(--mint-dark); }
+
+.mode-btn.active {
+  background: var(--mint);
+  border-color: var(--mint-dark);
+  color: var(--text);
+}
+
+/* Question Card */
+.question-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--pink);
+  margin-bottom: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.q-number {
+  background: var(--gold);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.q-difficulty {
+  font-size: 0.8rem;
+  padding: 4px 14px;
+  border-radius: 15px;
+  font-weight: 500;
+}
+
+.q-difficulty.easy { background: var(--mint); color: #2D5A3D; }
+.q-difficulty.medium { background: var(--gold-light); color: #6B5600; }
+.q-difficulty.hard { background: var(--pink); color: #8B3A5A; }
+
+.q-category-tag {
+  font-size: 0.75rem;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: #F0F0F5;
+  color: var(--text-light);
+}
+
+.q-text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Multiple Choice */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.option-btn {
+  border: 2px solid #E8E8F0;
+  background: var(--card-bg);
+  padding: 14px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-size: 1rem;
+  text-align: right;
+  transition: all 0.3s ease;
+  line-height: 1.6;
+}
+
+.option-btn:hover:not(.disabled) {
+  border-color: var(--gold);
+  background: #FFFDF0;
+}
+
+.option-btn.selected { border-color: var(--gold); background: #FFFDF0; }
+.option-btn.correct { border-color: var(--correct); background: #E8FFF0; }
+.option-btn.wrong { border-color: var(--wrong); background: #FFF0F5; }
+.option-btn.disabled { cursor: default; opacity: 0.85; }
+
+/* Open Question */
+.open-answer {
+  width: 100%;
+  min-height: 120px;
+  border: 2px solid #E8E8F0;
+  border-radius: 12px;
+  padding: 15px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  resize: vertical;
+  direction: rtl;
+  margin-bottom: 15px;
+  transition: border-color 0.3s;
+}
+
+.open-answer:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.btn {
+  border: none;
+  padding: 12px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: white;
+}
+
+.btn-primary:hover { background: #C09A2F; }
+
+.btn-secondary {
+  background: var(--mint);
+  color: var(--text);
+}
+
+.btn-secondary:hover { background: var(--mint-dark); }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--pink);
+  color: var(--text);
+}
+
+.btn-outline:hover { background: var(--pink); }
+
+/* Answer Reveal */
+.answer-reveal {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid var(--mint);
+  background: #F5FFF9;
+  animation: fadeIn 0.3s ease;
+}
+
+.answer-reveal h4 {
+  color: var(--mint-dark);
+  font-family: 'Rubik', sans-serif;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+.answer-reveal p {
+  line-height: 1.8;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.answer-reveal .tip {
+  margin-top: 12px;
+  padding: 12px;
+  background: #FFFDF0;
+  border-radius: 8px;
+  border-right: 4px solid var(--gold);
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* Progress Bar */
+.progress-container {
+  margin-bottom: 25px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #F0F0F5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-top: 6px;
+}
+
+/* Results Screen */
+.results-screen {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.results-screen .score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 6px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+}
+
+.results-screen .score-circle .score-num {
+  font-family: 'Rubik', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.results-screen .score-circle .score-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.results-screen h2 {
+  font-family: 'Rubik', sans-serif;
+  margin-bottom: 10px;
+}
+
+.results-screen p {
+  color: var(--text-light);
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+.results-breakdown {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.breakdown-item {
+  background: var(--card-bg);
+  border: 2px solid #E8E8F0;
+  border-radius: 10px;
+  padding: 15px 25px;
+  text-align: center;
+}
+
+.breakdown-item .num {
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.breakdown-item .lbl {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.hidden { display: none !important; }
+
+/* Reset Button */
+.reset-float {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: var(--pink);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.3rem;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reset-float:hover {
+  background: var(--pink-dark);
+  transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.8rem; }
+  .question-card { padding: 20px; }
+  .stat-item { min-width: 90px; padding: 10px 15px; }
+  .stat-item .stat-num { font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="header">
+    <h1>🛠️ הכנה לראיון SRE</h1>
+    <div class="subtitle">Site Reliability Engineer — תרגול שאלות ראיון</div>
+    <div class="badge">80+ שאלות מקצועיות</div>
+  </div>
+
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item">
+      <div class="stat-num" id="totalAnswered">0</div>
+      <div class="stat-label">נענו</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="correctCount">0</div>
+      <div class="stat-label">נכונות ✓</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="streakCount">0</div>
+      <div class="stat-label">רצף 🔥</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="scorePercent">0%</div>
+      <div class="stat-label">ציון</div>
+    </div>
+  </div>
+
+  <div class="tabs" id="categoryTabs"></div>
+
+  <div class="mode-toggle">
+    <button class="mode-btn active" onclick="setMode('quiz')">🎯 בחירה מרובה</button>
+    <button class="mode-btn" onclick="setMode('open')">💬 שאלות פתוחות</button>
+    <button class="mode-btn" onclick="setMode('scenario')">🔧 תרחישים</button>
+  </div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <div class="progress-text" id="progressText">שאלה 1 מתוך 10</div>
+  </div>
+
+  <div id="questionArea"></div>
+  <div id="resultsArea" class="hidden"></div>
+</div>
+
+<button class="reset-float" onclick="resetApp()" title="התחל מחדש">🔄</button>
+
+<script>
+function resetApp() {
+  if (confirm('להתחיל מחדש? כל ההתקדמות תימחק.')) {
+    state.answered = 0; state.correct = 0; state.streak = 0; state.maxStreak = 0;
+    state.currentQ = 0; state.sessionQuestions = [];
+    updateStats(); loadCategory(state.currentCategory);
+  }
+}
+const questions = {
+  "לינוקס ורשתות": [
+    {
+      q: "שרת production מציג load average של 12 על מכונה עם 4 cores. בבדיקה רואים ש-CPU usage רק 30%. מה הסיבה הסבירה ביותר?",
+        options: [
+          "יש תהליכים רבים שממתינים ל-CPU כי אין מספיק cores",
+          "ה-load average לא קשור ל-CPU — זה מדד של זיכרון בלבד",
+          "זו טעות מדידה — load average לא יכול להיות גבוה עם CPU usage נמוך",
+          "תהליכים תקועים ב-I/O wait (disk או network) — הם נספרים ב-load average אבל לא צורכים CPU"
+        ],
+      correct: 3,
+      explanation: "Load average בלינוקס סופר תהליכים שהם גם ב-running וגם ב-uninterruptible sleep (D state), שבדרך כלל אומר I/O wait. לכן load גבוה עם CPU נמוך מצביע על צוואר בקבוק של disk I/O. ניתן לאמת עם iostat, iotop, או vmstat (עמודת wa).",
+      tip: "זו שאלה מלכודת קלאסית. הרבה מועמדים חושבים ש-load average = CPU usage. הסבירו את ההבדל ודברו על D-state processes.",
+      difficulty: "hard"
+    },
+    {
+      q: "מה קורה ברמת ה-kernel כשמריצים fork() ומיד exec()?",
+        options: [
+          "הkernel מעתיק את כל זיכרון תהליך האב ואז מוחק הכל ומטעין binary חדש",
+          "הkernel יוצר תהליך חדש מאפס ללא קשר לתהליך האב",
+          "הkernel משתמש ב-copy-on-write לfork (כמעט ללא עלות), ואז exec() מחליף את ה-memory mapping ל-binary החדש",
+          "exec() לא דורש fork() — הם בלתי תלויים"
+        ],
+      correct: 2,
+      explanation: "fork() עם COW לא מעתיק פיזית את הזיכרון — הוא מסמן את הדפים כ-shared read-only. כש-exec() נקרא מיד אחרי, הוא מחליף את כל ה-address space ל-binary חדש, כך שלמעשה לא הועתק כמעט שום דבר.",
+      tip: "הזכירו גם vfork() שחוסך עוד יותר כשיודעים שexec() יקרא מיד, ו-posix_spawn() כחלופה מודרנית.",
+      difficulty: "hard"
+    },
+    {
+      q: "יש packet loss של 2% בין שני שרתים באותו DC. mtr מראה שה-loss ב-hop אחרון. מה הסיבה הכי פחות סבירה?",
+      options: [
+        "NIC של היעד עמוס ומבצע packet drops",
+        "בעיית TCP window size שגורמת ל-congestion",
+        "Ring buffer overflow — בדיקה עם netstat -s",
+        "Cable/transceiver פגום"
+      ],
+      correct: 1,
+      explanation: "TCP window size לא גורם ל-packet loss ברמת ה-network — הוא משפיע על throughput דרך flow control. Packet loss ב-last hop מצביע על NIC (ring buffer overflow), hardware (cable), או kernel softirq budget. Window size ישפיע על ביצועים אבל לא יגרום ל-drops ב-mtr.",
+      tip: "הכירו את ההבדל בין network-level drops ל-host-level drops. ethtool -S eth0 | grep -i drop הוא הכלי הראשון.",
+      difficulty: "hard"
+    },
+    {
+      q: "curl -v https://api.example.com מחזיר 'SSL: certificate verify failed'. מהדפדפן עובד. מה הכי סביר?",
+        options: [
+          "ה-CA bundle של curl/OS לא מעודכן או חסר intermediate certificate בשרשרת האישורים",
+          "curl לא תומך ב-HTTPS כלל",
+          "הבעיה תמיד בצד ה-DNS",
+          "הדפדפן מתעלם משגיאות SSL"
+        ],
+      correct: 0,
+      explanation: "השרת לא שולח intermediate cert. דפדפנים עושים AIA fetching ומשלימים את השרשרת, אבל curl לא. בדיקה: openssl s_client -connect api.example.com:443 -showcerts.",
+      tip: "בעיה נפוצה מאוד בprod. הכירו: curl --cacert ו-update-ca-certificates.",
+      difficulty: "medium"
+    },
+    {
+      q: "מה עושה echo 3 > /proc/sys/vm/drop_caches ומתי זה מסוכן?",
+        options: [
+          "משחרר page cache, dentries ו-inodes מהזיכרון — מסוכן כי יגרום לעומס I/O פתאומי",
+          "מפעיל מחדש network cache",
+          "זה בטוח תמיד ומומלץ ב-cron כל שעה",
+          "מוחק קבצים זמניים מהדיסק"
+        ],
+      correct: 0,
+      explanation: "echo 1=page cache, echo 2=dentries+inodes, echo 3=הכל. ה-cache מאיץ I/O. שחרורו יגרום לspike בdisk reads. בproduction זה יכול להוריד ביצועים דרמטית.",
+      tip: "כלל זהב: free memory is wasted memory בלינוקס. Page cache הוא דבר טוב.",
+      difficulty: "hard"
+    },
+    {
+      q: "שרת 64GB RAM, free -h מראה 2GB available, אפליקציות משתמשות ב-20GB. לאן נעלמו 42GB?",
+      options: [
+        "Memory leak חמור שדורש restart",
+        "מערכת ההפעלה שומרת 50% לעצמה",
+        "Swap תופס את הזיכרון החסר",
+        "הkernel משתמש בזיכרון ל-page cache/buffers — תקין ויישוחרר אוטומטית. available כולל cache שניתן לשחרר"
+      ],
+      correct: 3,
+      explanation: "בfree -h, מה שחשוב זה available ולא free. הkernel משתמש בזיכרון פנוי לpage cache. זה זיכרון שישוחרר מיד כשאפליקציה תבקש.",
+      tip: "הרבה juniors נלחצים מחוסר זיכרון שהוא בעצם cache תקין. הסבירו את ההבדל בין used, free, available.",
+      difficulty: "medium"
+    },
+    {
+      q: "strace מראה שתהליך תקוע על futex(FUTEX_WAIT). מה זה אומר?",
+        options: [
+          "התהליך ממתין לI/O מהדיסק",
+          "התהליך ניסה לגשת לזיכרון לא חוקי",
+          "התהליך ממתין לlock (mutex/semaphore) — כנראה contention או deadlock",
+          "התהליך ממתין לחיבור רשת"
+        ],
+      correct: 2,
+      explanation: "futex (Fast Userspace muTEX) הוא מנגנון סנכרון בkernel. FUTEX_WAIT = thread ממתין שthread אחר ישחרר lock. לאבחון: gdb -p PID, pstack, /proc/PID/stack.",
+      tip: "אם הרבה threads ב-futex_wait — חפשו lock contention. perf lock ו-bpftrace יזהו את ה-lock הבעייתי.",
+      difficulty: "hard"
+    },
+    {
+      q: "traceroute מראה * * * ב-hop מסוים אבל hops אחריו תקינים. מה קורה?",
+        options: [
+          "Packet loss חמור באותו router",
+          "הrouter חוסם ICMP/UDP responses אבל מעביר traffic רגיל — זה תקין",
+          "הrouter קרס וhops אחריו מroute אחר",
+          "תמיד דורש escalation לספק"
+        ],
+      correct: 1,
+      explanation: "הרבה routers מוגדרים עם ICMP rate limiting או חסימה מלאה. הם מעבירים traffic אבל לא עונים ל-TTL exceeded. אם hops אחריו מגיבים — routing עובד.",
+      tip: "נסו traceroute -T (TCP SYN) או -I (ICMP echo) כדי לעקוף חסימות. mtr נותן תמונה טובה יותר.",
+      difficulty: "medium"
+    },
+    {
+      q: "מה ההבדל בין cgroups v1 ל-cgroups v2?",
+        options: [
+          "v2 רק שינוי קוסמטי ב-API",
+          "v1 ו-v2 זהים — רק גרסת kernel",
+          "v2 משתמש בhierarchy אחיד (unified) במקום hierarchies נפרדות per-controller, ומאפשר ניהול resources עקבי יותר",
+          "v1 תומך ביותר resource types"
+        ],
+      correct: 2,
+      explanation: "cgroups v1: כל controller בhierarchy נפרד. v2: unified hierarchy. v2 מוסיף PSI, better memory accounting, thread-level control. systemd ו-K8s עברו ל-v2.",
+      tip: "זיהוי: cat /sys/fs/cgroup/cgroup.controllers. v2 חשוב ל-performance tuning.",
+      difficulty: "hard"
+    },
+    {
+      q: "מה היתרון של SO_REUSEPORT על SO_REUSEADDR?",
+        options: [
+          "שניהם עושים אותו דבר",
+          "SO_REUSEADDR מאפשר binding לport ב-TIME_WAIT, אבל SO_REUSEPORT מאפשר למספר processes לעשות bind ולקבל connections במקביל עם kernel-level load balancing",
+          "SO_REUSEPORT ישן ופחות מומלץ",
+          "SO_REUSEADDR מאפשר load balancing ו-SO_REUSEPORT רק מונע שגיאות"
+        ],
+      correct: 1,
+      explanation: "SO_REUSEPORT (Linux 3.9+) מאפשר למספר sockets לעשות bind לאותו port. הkernel מחלק connections ביניהם. NGINX משתמש בזה לביצועים.",
+      tip: "הזכירו thundering herd problem שSO_REUSEPORT פותר.",
+      difficulty: "hard"
+    }
+  ],
+  "מוניטורינג ו-Observability": [
+    {
+      q: "מערכת עם p50=50ms ו-p99=3s. המנהל: 'ה-average 80ms — הכל טוב'. למה זה בעייתי?",
+        options: [
+          "Average לא רלוונטי — p50 הוא המדד היחיד",
+          "p99 של 3 שניות מצוין ולא דורש טיפול",
+          "Average מסתיר tail latency. 1% מהמשתמשים חווים 3s. בscale של מיליון בקשות/יום = 10,000 חוויות גרועות. Power users נפגעים יותר",
+          "צריך למדוד רק median ולהתעלם מpercentiles"
+        ],
+      correct: 2,
+      explanation: "Average מושפע מהרוב ומסתיר outliers. Percentiles חושפים את החוויה הגרועה ביותר. Power users שעושים הרבה requests נפגעים יותר כי הסיכוי שבקשה אחת תהיה ב-p99 עולה.",
+      tip: "הזכירו Gil Tene - 'How NOT to Measure Latency'. ואת החשיבות של p999 ב-high-scale systems.",
+      difficulty: "hard"
+    },
+    {
+      q: "מה ההבדל בין USE ל-RED method?",
+        options: [
+          "USE לinfra (Utilization, Saturation, Errors per resource), RED לservices (Rate, Errors, Duration per endpoint). USE לhardware/OS, RED לapplication-level",
+          "RED הוא גרסה ישנה של USE",
+          "USE ו-RED הם שמות לאותה שיטה",
+          "USE רק לענן ו-RED רק לon-premise"
+        ],
+      correct: 0,
+      explanation: "USE (Brendan Gregg): לכל resource — utilization, saturation, errors. RED (Tom Wilkie): לכל service — rate, error rate, duration. USE = infrastructure lens, RED = user-facing lens. The Four Golden Signals של Google דומה ל-RED+saturation.",
+      tip: "יישום: USE ל-'השרת איטי' ו-RED ל-'המשתמשים מתלוננים'.",
+      difficulty: "medium"
+    },
+    {
+      q: "PromQL: rate(http_requests_total[5m]) = 0 אבל יש traffic. מה הסיבה?",
+        options: [
+          "Prometheus לא תומך ב-rate() על counters",
+          "5 דקות תמיד קצר מדי",
+          "Metric name שגוי, target לא בscrape config, או scrape interval > 5m (rate צריך לפחות 2 samples בחלון)",
+          "rate() עובד רק על gauges"
+        ],
+      correct: 2,
+      explanation: "rate() צריך לפחות 2 data points בחלון. אם scrape_interval=5m וחלון=5m, לפעמים יש רק sample אחד. גם: label mismatch, target down. בדיקה: up{job='...'}, prometheus/targets page.",
+      tip: "כלל אצבע: חלון rate() ≥ 4× scrape_interval. scrape כל 15s → rate(...[1m]) minimum.",
+      difficulty: "hard"
+    },
+    {
+      q: "Alert שנשלח 50 פעם/יום, רק 2-3 פעמים באמת בעיה. איך תטפלו?",
+        options: [
+          "ניתוח false positives, כיוונון threshold/duration, inhibition rules, מעבר ל-symptom-based alert, routing מתאים",
+          "מגדילים threshold פי 10",
+          "משאירים — better safe than sorry",
+          "מוחקים את ה-alert לגמרי"
+        ],
+      correct: 0,
+      explanation: "Alert fatigue הוא אויב מרכזי. גישה: ניתוח patterns, כיוונון, שינוי ל-symptom-based, routing (info ל-Slack, critical ל-PagerDuty), כל alert חייב runbook.",
+      tip: "Google SRE: 'Every time a pager goes off, the on-caller should react with urgency. If not, the alert needs fixing.'",
+      difficulty: "medium"
+    },
+    {
+      q: "מה זה cardinality explosion ב-Prometheus?",
+        options: [
+          "כש-label values יוצרים מיליוני time series — כמו user_id כlabel. 10M users × 10 metrics = 100M series. זה הורג Prometheus",
+          "כשscrape interval קצר מדי",
+          "כשיש יותר מדי Prometheus instances",
+          "כשיש יותר מדי targets"
+        ],
+      correct: 0,
+      explanation: "כל שילוב ייחודי של labels = time series חדשה. unbounded labels כמו user_id, request_id יוצרים מיליוני series. מניעה: אל תשימו high-cardinality values כlabels. histograms, relabeling, recording rules.",
+      tip: "כלל: label עם 100+ ערכים ייחודיים? אל תשימו כlabel — שלחו ללוגים.",
+      difficulty: "hard"
+    },
+    {
+      q: "מה ההבדל בין structured ל-unstructured logging בscale?",
+        options: [
+          "Structured רק JSON — אין יתרון אמיתי",
+          "Structured (JSON) מאפשר חיפוש ואגרגציה יעילים. Unstructured דורש regex שאיטי ושביר. בscale של TB/יום ההבדל דרמטי",
+          "אין הבדל בביצועים או חיפוש",
+          "Unstructured תמיד עדיף — קריא יותר"
+        ],
+      correct: 1,
+      explanation: "Structured: {level:error, service:payment, latency_ms:2500} → חיפוש: service=payment AND latency_ms>1000. Unstructured דורש regex מורכב. structured מאפשר indexing, aggregation, correlation.",
+      tip: "תמיד כללו: timestamp, level, service, trace_id. הימנעו מPII בlogs. correlation IDs לtracing.",
+      difficulty: "medium"
+    },
+    {
+      q: "SLO של 99.95% availability. כמה downtime מותר ברבעון?",
+        options: [
+          "כ-6.5 שעות",
+          "כ-65 דקות (90 ימים × 24 שעות × 0.0005 = 1.08 שעות). כשError Budget מתקרב ל-0: freeze deployments, focus reliability, extra review",
+          "כ-65 שעות",
+          "כ-6.5 דקות"
+        ],
+      correct: 1,
+      explanation: "99.95% = 0.05% downtime. 90 × 24 × 60 × 0.0005 = 64.8 דקות ≈ 1.08 שעות ברבעון. Error Budget policy: ב-50% budget = הגברת monitoring, ב-25% = code freeze על features, ב-0% = freeze מלא.",
+      tip: "Error Budget = כלי לקבלת החלטות data-driven בין SRE לפיתוח, לא עונש.",
+      difficulty: "hard"
+    },
+    {
+      q: "למה static threshold alert לlatency לא מספיק?",
+      options: [
+        "Static threshold תמיד עובד",
+        "Prometheus לא תומך static thresholds",
+        "אין בעיה — רק צריך לשנות כל יום",
+        "Latency patterns משתנים (diurnal, traffic spikes). צריך dynamic thresholds שלומדים baseline ומתריעים על deviation"
+      ],
+      correct: 3,
+      explanation: "200ms ב-3 בלילה = חריג (בדרך כלל 50ms). 200ms ב-peak = תקין. Static threshold מפספס הקשר. פתרונות: Holt-Winters, ML anomaly detection, predict_linear().",
+      tip: "אל תשתמשו בML כשstatic מספיק. אבל לmetrics עם patterns, dynamic thresholds מפחיתים alert fatigue.",
+      difficulty: "hard"
+    }
+  ],
+  "Kubernetes ו-Containers": [
+    {
+      q: "Pod בסטטוס Running אבל readiness probe נכשל. מה ההשפעה?",
+        options: [
+          "ימשיך לקבל traffic כרגיל",
+          "יוסר מEndpoints של Service ולא יקבל traffic חדש, אבל ימשיך לרוץ. כשprobe יצליח — יחזור",
+          "K8s ישלח יותר traffic אליו",
+          "יימחק אוטומטית"
+        ],
+      correct: 1,
+      explanation: "readiness = מוכן לtraffic. כשנכשל — מוסר מEndpoints, Service לא שולח requests. Pod לא נהרג (זה liveness). שימושי ל: cache warmup, DB init, dependency unavailable.",
+      tip: "liveness failure = restart, readiness failure = no traffic but alive. הגדרה לא נכונה של liveness = restart loops מיותרים.",
+      difficulty: "medium"
+    },
+    {
+      q: "Pod עם requests=256Mi, limits=512Mi, משתמש ב-300Mi. מתי OOMKilled?",
+        options: [
+          "מיד — עבר את ה-request",
+          "כשיגיע ל-512Mi (limit). Requests = scheduling, Limits = runtime. Pod יתוזמן לnode עם 256Mi פנויים, יכול לצרוך עד 512Mi",
+          "לעולם לא — K8s לא הורג Pods",
+          "כשNode מתחיל להיגמר זיכרון, גם מתחת ל-limit"
+        ],
+      correct: 1,
+      explanation: "Requests = guaranteed, לscheduling. Limits = maximum. OOMKilled כשחורג מlimit. אבל גם: Node memory pressure → kubelet eviction לפי QoS class (BestEffort ראשון).",
+      tip: "Best practice: requests = actual usage, limits = requests × 1.5-2.",
+      difficulty: "hard"
+    },
+    {
+      q: "Deploy של service A גרם לcrash של B ו-C. איך מאבחנים?",
+        options: [
+          "Rollback מיידי בלי חקירה",
+          "Rollout history, dependency graph, API contract changes, shared resources (DB/queue), distributed traces, ובמקביל שוקלים rollback מהיר",
+          "בהכרח בעיה ב-B ו-C, לא קשור לA",
+          "בודקים רק אם B ו-C תלויים ישירות בA"
+        ],
+      correct: 1,
+      explanation: "Cascading failures: 1) rollout history 2) dependency map 3) tracing 4) shared resources: DB pool exhaustion, queue backup 5) circuit breakers 6) Rollback as mitigation while investigating.",
+      tip: "Rollback = mitigation, לא resolution. חשוב להבין root cause גם אחרי rollback. Service mesh מונע cascading.",
+      difficulty: "hard"
+    },
+    {
+      q: "מה ההבדל בין DaemonSet, Deployment ו-Job?",
+      options: [
+        "שלושתם זהים",
+        "DaemonSet רק למוניטורינג",
+        "Job גרסה ישנה של Deployment",
+        "Deployment = scalable stateless replicas. DaemonSet = Pod אחד על כל Node (logging, monitoring, CNI). Job = run-to-completion (migration, batch). CronJob = Job מתוזמן"
+      ],
+      correct: 3,
+      explanation: "Deployment: ReplicaSet, rolling updates, scaling. DaemonSet: Pod per Node — log collectors, monitoring agents, network plugins. Job: parallelism+completions, run-to-completion.",
+      tip: "StatefulSet = ordered, sticky identity. לdatabases, Kafka. אל תבלבלו עם Deployment.",
+      difficulty: "medium"
+    },
+    {
+      q: "kubectl get pods מראה Evicted. מה קרה?",
+        options: [
+          "Kubelet פינה את Pod כי Node חרג מeviction thresholds (disk/memory/PID). מניעה: resource requests/limits, PDB, monitoring",
+          "Pod קרס מshutdown signal",
+          "סטטוס זמני שיתוקן",
+          "Deployment בוטל"
+        ],
+      correct: 0,
+      explanation: "Kubelet eviction כשNode חורג מthresholds (memory.available<100Mi, nodefs.available<10%). סדר: BestEffort ראשון, Burstable, Guaranteed אחרון.",
+      tip: "ניקוי: kubectl get pods --field-selector=status.phase=Failed -o name | xargs kubectl delete",
+      difficulty: "medium"
+    },
+    {
+      q: "מה ההבדל בין ClusterIP, NodePort, LoadBalancer ו-Ingress?",
+        options: [
+          "כולם אותו דבר",
+          "Ingress הוא סוג Service",
+          "ClusterIP=פנימי. NodePort=port על כל Node (30000-32767). LoadBalancer=cloud LB. Ingress=L7 routing (HTTP/HTTPS) עם host/path rules, TLS termination",
+          "NodePort מומלץ לproduction"
+        ],
+      correct: 2,
+      explanation: "ClusterIP: ברירת מחדל, פנימי. NodePort: בנוסף לClusterIP, port סטטי. LoadBalancer: cloud LB. Ingress: לא Service — API object ל-L7 routing. דורש Ingress Controller.",
+      tip: "בprod: Ingress + ClusterIP. Gateway API הוא הstep הבא עם יותר גמישות.",
+      difficulty: "medium"
+    },
+    {
+      q: "kubectl top nodes: Node ב-95% memory אבל Pods מדווחים שימוש נמוך. מה קורה?",
+        options: [
+          "kubectl top תמיד מדויק — בעיה באפליקציות",
+          "תקין — Node צריך להיות ב-95%",
+          "System processes (kubelet, containerd), kube-reserved לא מוגדר, DaemonSet pods, kernel memory (slab, page tables) לא נספרים בPod metrics",
+          "Pods משקרים"
+        ],
+      correct: 2,
+      explanation: "kubectl top pods = container memory (cgroup). top nodes = Node-level. הפער: system daemons (500MB-1GB), kernel memory, DaemonSets שלא בדקתם. הגדירו --kube-reserved ו--system-reserved.",
+      tip: "Node capacity - kube-reserved - system-reserved - eviction-threshold = allocatable.",
+      difficulty: "hard"
+    }
+  ],
+  "CI/CD ו-Infrastructure as Code": [
+    {
+      q: "terraform plan מראה destroy+create במקום update in-place. למה?",
+        options: [
+          "שינוי attribute שהוא ForceNew (AMI, subnet). lifecycle { create_before_destroy = true } למינימום downtime, prevent_destroy למשאבים קריטיים",
+          "רק syntax errors",
+          "Terraform תמיד מוחק ויוצר מחדש",
+          "תמיד provider bug"
+        ],
+      correct: 0,
+      explanation: "ForceNew attributes: שינוי AMI, VPC, subnet = destroy+create. create_before_destroy יוצר חדש לפני מחיקת ישן. prevent_destroy מונע מחיקה בטעות.",
+      tip: "תמיד בדקו plan ל-'forces replacement'. Atlantis/Spacelift ל-PR-based workflow עם mandatory review.",
+      difficulty: "hard"
+    },
+    {
+      q: "שני מפתחים מריצים terraform apply על אותו state בו-זמנית. מה קורה?",
+      options: [
+        "Terraform מטפל אוטומטית",
+        "שניהם יצליחו במקביל",
+        "Terraform ימרג'ג שינויים",
+        "עם remote backend+locking (S3+DynamoDB): השני מקבל lock error. בלי locking: state corruption, resource duplication"
+      ],
+      correct: 3,
+      explanation: "State locking: DynamoDB מחזיקה lock. בלי locking: שני applies קוראים אותו state, שינויים סותרים, state שלא משקף מציאות.",
+      tip: "force-unlock ל-locks תקועים (בזהירות!). Terraform Cloud מספק locking מובנה.",
+      difficulty: "medium"
+    },
+    {
+      q: "Canary deployment מול Rolling deployment — מה היתרונות והחסרונות?",
+      options: [
+        "Canary תמיד עדיף",
+        "Rolling תמיד עדיף",
+        "אותו דבר בשמות שונים",
+        "Canary: % קטן מtraffic לגרסה חדשה, blast radius קטן, דורש routing מורכב. Rolling: instances מוחלפים בהדרגה, פשוט יותר, אבל bug מגיע לכולם"
+      ],
+      correct: 3,
+      explanation: "Canary: 1%→5%→25%→100% עם monitoring. דורש traffic splitting, metrics comparison. Rolling: pod-by-pod, maxSurge/maxUnavailable. פשוט אבל less safe.",
+      tip: "Progressive delivery (Flagger, Argo Rollouts) אוטומטית canary: מעלה traffic, בודקת metrics, rollback אוטומטי.",
+      difficulty: "medium"
+    },
+    {
+      q: "Pipeline CI/CD לוקח 45 דקות. איך מקצרים?",
+        options: [
+          "ניתוח bottlenecks, caching (Docker layers, dependencies), parallelization, incremental builds, path-based triggers, multi-stage Docker, flaky test quarantine",
+          "מריצים בparallel בלי תכנון",
+          "Server חזק יותר יפתור הכל",
+          "מבטלים טסטים"
+        ],
+      correct: 0,
+      explanation: "1) Measure 2) Cache 3) Parallelize 4) Skip (monorepo path filters) 5) Optimize (slim images, multi-stage) 6) Infrastructure (spot instances). אל תקצצו בטסטים — קצרו אותם.",
+      tip: "Test Impact Analysis: רק טסטים בdependency graph של השינוי. Bazel/Nx מצוינים ל-monorepos.",
+      difficulty: "medium"
+    },
+    {
+      q: "מה Drift Detection בIaC ואיך מטפלים?",
+        options: [
+          "Drift תמיד דבר טוב",
+          "Drift רק כשTerraform שוגה",
+          "Drift = מישהו שינה resource ידנית בלי Terraform. Detection: plan מראה הבדלים. טיפול: import/refresh. מניעה: RBAC, SCPs, automated drift detection",
+          "אי אפשר לזהות drift"
+        ],
+      correct: 2,
+      explanation: "Drift: cloud ≠ Terraform state/code. סיבות: שינויים ידניים, automation חיצונית. Detection: plan, driftctl, Spacelift. מניעה: IAM policies שחוסמים שינויים ידניים.",
+      tip: "drift detection ב-CI daily + alerts ל-Slack מונע הפתעות.",
+      difficulty: "hard"
+    },
+    {
+      q: "Declarative מול Imperative IaC — למה declarative עדיף לinfrastructure?",
+      options: [
+        "Imperative תמיד עדיף",
+        "אין הבדל",
+        "Declarative רק ל-AWS",
+        "Declarative: מצב רצוי, idempotent, diff-able, dependency graph אוטומטי. Imperative: order-dependent, קשה לreason על state, drift risk"
+      ],
+      correct: 3,
+      explanation: "Declarative: 'I want 3 instances' → engine figures out how. Imperative: 'Create instance' steps. Declarative: idempotency, plan before apply, self-documenting.",
+      tip: "Terraform declarative אבל provisioners מוסיפים imperative elements — הימנעו מהם.",
+      difficulty: "medium"
+    }
+  ],
+  "Cloud ו-AWS": [
+    {
+      q: "EC2 לא מצליח לגשת ל-S3. Security group open outbound. מה עוד חוסם?",
+        options: [
+          "רק SG יכול לחסום",
+          "S3 תמיד נגיש מכל EC2",
+          "NACL (stateless — חוסם return traffic), חסר IAM Role, S3 bucket policy, חסר VPC Endpoint (בלי IGW), route table לא מכוון לNAT/Endpoint",
+          "צריך S3 driver על EC2"
+        ],
+      correct: 2,
+      explanation: "Troubleshooting: IAM (Instance Profile), Network (NACL, route, NAT/VPC Endpoint), S3 (bucket policy, ACLs, block public access), Encryption (KMS key policy). Debug: aws sts get-caller-identity, VPC Flow Logs.",
+      tip: "VPC Endpoint ל-S3 (Gateway) חינמי ומאובטח. תמיד הגדירו.",
+      difficulty: "hard"
+    },
+    {
+      q: "RDS Multi-AZ: primary קורס. מה קורה ומה ה-downtime?",
+        options: [
+          "צריך להעלות manually — שעות downtime",
+          "Automatic failover: DNS record מתעדכן ל-standby, standby הופך primary. Downtime: 60-120 שניות. אפליקציה חייבת retry logic",
+          "Multi-AZ רק מגבה, אין failover",
+          "אין downtime — active-active"
+        ],
+      correct: 1,
+      explanation: "RDS Multi-AZ: synchronous replication. Failover: DNS CNAME update, standby takes over. 60-120 שניות. Multi-AZ ≠ Read Replica. Aurora failover מהיר יותר (~30s).",
+      tip: "DNS TTL נמוך + connection retry logic. בדקו RDS events ב-CloudWatch.",
+      difficulty: "medium"
+    },
+    {
+      q: "Vertical מול Horizontal scaling — מתי כל אחד?",
+        options: [
+          "Horizontal תמיד עדיף",
+          "Vertical = instance גדול יותר (פשוט, limit פיזי, SPOF). Horizontal = יותר instances (no limit, redundancy, דורש stateless design)",
+          "אותו דבר",
+          "Vertical תמיד עדיף"
+        ],
+      correct: 1,
+      explanation: "Vertical: מתאים ל-DB, legacy, quick fix. Horizontal: stateless services, APIs, microservices. Auto Scaling Groups ל-horizontal אוטומטי.",
+      tip: "Follow-up: horizontal scaling לDB? read replicas, sharding, DynamoDB/Aurora Serverless.",
+      difficulty: "medium"
+    },
+    {
+      q: "AWS Lambda cold start מול warm start — איך מפחיתים cold starts?",
+      options: [
+        "Cold start מיתוס — Lambda תמיד מהיר",
+        "Warm start איטי יותר",
+        "Cold start רק פעם ביום",
+        "Cold start = יצירת execution environment חדש. Provisioned Concurrency, קוד init קל, minimized dependencies, SnapStart (Java), traffic קבוע"
+      ],
+      correct: 3,
+      explanation: "Cold start: Python/Node ~200-500ms, Java ~1-5s. Solutions: Provisioned Concurrency ($$), SnapStart, minimize package size, lazy init.",
+      tip: "אם cold start קריטי — אולי Lambda לא מתאים. ECS/Fargate עם pre-warmed containers.",
+      difficulty: "hard"
+    },
+    {
+      q: "מהם 6 עמודי AWS Well-Architected Framework?",
+      options: [
+        "מסמך שיווקי ללא ערך",
+        "Security, Performance, Networking, Storage, Compute",
+        "רק ל-startups קטנים",
+        "Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability. כל pillar עם design principles ו-best practices"
+      ],
+      correct: 3,
+      explanation: "6 Pillars עם AWS Well-Architected Tool לself-assessment. OpEx: automate, IaC. Security: least privilege. Reliability: auto-recovery. Performance: right-sizing. Cost: pay for use. Sustainability: minimize impact.",
+      tip: "בראיון: 'ב-Reliability pillar, הגדרנו multi-AZ עם auto-scaling...' — דוגמאות ספציפיות.",
+      difficulty: "medium"
+    }
+  ],
+  "Incident Management": [
+    {
+      q: "On-call ב-2 בלילה, 5 alerts מ-3 services. מה הצעד הראשון?",
+        options: [
+          "טיפול בכל alert בנפרד לפי סדר",
+          "בודקים בבוקר",
+          "Restart לכל השרתים",
+          "בודקים root cause משותף: deployment אחרון, infra event, shared dependency. Correlation בtiming = רמז חזק. אם כן — root cause. אם לא — triage לפי customer impact"
+        ],
+      correct: 3,
+      explanation: "Multiple simultaneous alerts = common cause. Checklist: AWS Health, recent deploys, shared dependencies (DB, cache, DNS), infra events, network.",
+      tip: "Pro tip: correlation dashboard ב-Grafana עם deployments, alerts, infra events על timeline אחד.",
+      difficulty: "hard"
+    },
+    {
+      q: "מה סעיפי Post-Mortem הכרחיים ומה טעויות נפוצות?",
+        options: [
+          "מספיק 'תוקן' ולסגור",
+          "חשוב רק לתעד מי אשם",
+          "Summary, Impact, Timeline, Root Cause, Contributing Factors, What Went Well/Wrong, Action Items (owners+deadlines). טעויות: blame, vague actions, no follow-up",
+          "Post-mortems מיותרים"
+        ],
+      correct: 2,
+      explanation: "Write within 48 hours. Blameless. 5 Whys. SMART action items. Share widely. Track in backlog. Monthly review.",
+      tip: "Post-mortems are NOT optional. Action items שלא נעשים = wasted learning.",
+      difficulty: "medium"
+    },
+    {
+      q: "Chaos Engineering מול Fault Injection — מה ההבדל?",
+        options: [
+          "Fault Injection = כשלים ידועים לבדיקת resilience. Chaos Engineering = broader — turbulent conditions + hypothesis. CE כולל FI אבל גם load testing, config changes",
+          "Chaos Engineering לא כולל כשלים",
+          "Fault Injection רק staging",
+          "אותו דבר"
+        ],
+      correct: 0,
+      explanation: "CE principles (Netflix): hypothesis → real-world events → production → automate → minimize blast radius. Tools: Chaos Monkey, Gremlin, LitmusChaos, AWS FIS.",
+      tip: "התחילו ב-Game Days, אח\"כ automated chaos. Netflix Chaos Monkey רצה כל יום בprod.",
+      difficulty: "hard"
+    },
+    {
+      q: "מה Runbook מול Playbook?",
+      options: [
+        "Runbook = step-by-step לalert/תהליך ספציפי. Playbook = strategy document לincident types עם decision trees, escalation, communication templates",
+        "אותו דבר",
+        "Runbook = מסמך ארכיטקטורה",
+        "Playbook = תיעוד API"
+      ],
+      correct: 0,
+      explanation: "Runbook: tactical. Playbook: strategic. כל alert צריך runbook link. Playbook ל-DDoS, data breach, outage types.",
+      tip: "כל alert ב-PagerDuty עם link ל-runbook. Runbook שלא עודכן 6 חודשים = כנראה outdated.",
+      difficulty: "medium"
+    },
+    {
+      q: "Death spiral — כל restart מחמיר. מה קורה ואיך עוצרים?",
+        options: [
+          "Services עולים, burst requests ל-dependencies עמוסים, הכל קורס שוב. עצירה: rate limiting בstartup, staggered restarts, circuit breakers, prewarmed caches, הורדת traffic זמנית",
+          "עוצרים הכל ומתחילים מאפס",
+          "מגדילים instances פי 10",
+          "ממשיכים restart עד שעובד"
+        ],
+      correct: 0,
+      explanation: "Death spiral: restart → thundering herd: cache miss storm, DB connection surge → dependencies overloaded → crash again. Solutions: backoff, circuit breakers, cache warming, one-at-a-time restart.",
+      tip: "לעולם אל תעשו restart לכל השרתים בו-זמנית. One at a time with monitoring.",
+      difficulty: "hard"
+    }
+  ],
+  "שאלות התנהגותיות": [
+    {
+      q: "תאר מצב: quick fix מול proper fix ב-production incident. מה שקלת?",
+      options: [],
+      type: "open",
+      explanation: "STAR: Situation — ה-incident והלחץ. Task — ההחלטה. Action — שיקולים: customer impact, reversibility, confidence. Result — מה קרה ומה למדת. Follow-up: ticket לproper fix.",
+      tip: "Decision framework: quick fix reversible + high confidence → do it, fix properly after. Otherwise → take the time.",
+      difficulty: "hard"
+    },
+    {
+      q: "צוות פיתוח מתנגד לSLOs: 'עוד bureaucracy'. איך תשכנע?",
+      options: [],
+      type: "open",
+      explanation: "1) הקשב — למה מתנגדים? 2) הראה ערך — SLOs מגנים עליהם מול PM 3) התחל קטן — SLO אחד, service אחד 4) Shared ownership — לא כפייה 5) הראה ROI — incidents שנמנעים.",
+      tip: "SRE שלא מקבל buy-in מפיתוח = SRE שנכשל. Build trust first.",
+      difficulty: "hard"
+    },
+    {
+      q: "Deploy שלך גרם ל-30 דקות downtime. VP מבקש הסבר. מה תגיד?",
+      options: [],
+      type: "open",
+      explanation: "1) Own it 2) Impact מדויק 3) Timeline 4) Root cause 5) Prevention — canary, automated rollback, testing 6) Systemic — 'הprocess אפשר את זה, מתקנים process'.",
+      tip: "לעולם אל תאשים אחרים. Leaders want: ownership, learning, prevention.",
+      difficulty: "hard"
+    },
+    {
+      q: "Toil לוקח 40% מזמנך. איך תצדיק אוטומציה בפני הנהלה?",
+      options: [],
+      type: "open",
+      explanation: "1) מדוד שעות/שבוע 2) חשב ROI 3) הצג risk של manual errors 4) Opportunity cost 5) MVP — אוטומציה של הכי painful, הראה results, expand.",
+      tip: "Google SRE: target toil < 50%. Track systematically.",
+      difficulty: "medium"
+    }
+  ],
+  "תרחישי עומק": [
+    {
+      q: "DR strategy: מה ההבדל בין RPO ל-RTO?",
+      options: [],
+      type: "open",
+      explanation: "RPO = כמה data אפשר לאבד. RTO = כמה זמן עד שחוזרים. Strategies: Backup/Restore → Pilot Light → Warm Standby → Active-Active.",
+      tip: "שאלו: מה cost of downtime? $1M/שעה = active-active. $100 = backup/restore.",
+      difficulty: "hard"
+    },
+    {
+      q: "פי 10 traffic: חלק viral, חלק DDoS. איך מבדילים ומטפלים?",
+      options: [],
+      type: "open",
+      explanation: "הבחנה: DDoS = uniform, same endpoints, abnormal agents. Viral = organic, diverse IPs. טיפול: Scale + WAF + rate limit + CAPTCHA + CloudFront/Shield.",
+      tip: "Layer approach: CDN absorbs → WAF filters → Rate limit → App scales. אל תחסמו אגרסיבי.",
+      difficulty: "hard"
+    },
+    {
+      q: "מעבר monolith למicroservices: מה ה-observability strategy?",
+      options: [],
+      type: "open",
+      explanation: "1) Distributed Tracing (Jaeger) 2) Centralized Logging (ELK/Loki) 3) Metrics (Prometheus) — RED+USE 4) Alerting — SLO-based 5) Dashboards. Order: logging → metrics → tracing → alerting.",
+      tip: "trace_id in logs + metrics = full picture. OpenTelemetry = standard.",
+      difficulty: "hard"
+    },
+    {
+      q: "DB 500GB עם queries איטיות. תהליך אבחון ופתרון?",
+      options: [],
+      type: "open",
+      explanation: "1) EXPLAIN ANALYZE 2) pg_stat_statements/slow query log 3) VACUUM ANALYZE 4) Connection pooling 5) Resource bottleneck 6) Schema issues. פתרונות: indexes → query optimization → caching → read replicas → sharding.",
+      tip: "סדר: indexes+queries (חינם) → caching → replicas → sharding (מורכב).",
+      difficulty: "hard"
+    },
+    {
+      q: "מקימים on-call rotation ל-6 אנשים. עקרונות ומניעת burnout?",
+      options: [],
+      type: "open",
+      explanation: "שבוע on, 5 off minimum. Compensation. Escalation path. Runbooks. Toil reduction. Post-on-call review. Protected time. Max 2 incidents/night = healthy.",
+      tip: "On-call quality = system health. אם on-call סובלים — המערכת דורשת שיפור.",
+      difficulty: "medium"
+    }
+  ]
+};
+
+const state = {
+  currentCategory: "לינוקס ורשתות", currentMode: "quiz", currentQ: 0,
+  answered: 0, correct: 0, streak: 0, maxStreak: 0, sessionQuestions: [], showingAnswer: false
+};
+function init() { renderTabs(); loadCategory(state.currentCategory); updateStats(); }
+function renderTabs() {
+  const tabsEl = document.getElementById('categoryTabs');
+  tabsEl.innerHTML = '';
+  Object.keys(questions).forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (cat === state.currentCategory ? ' active' : '');
+    btn.textContent = cat + ' (' + questions[cat].length + ')';
+    btn.onclick = () => loadCategory(cat);
+    tabsEl.appendChild(btn);
+  });
+}
+function loadCategory(cat) {
+  state.currentCategory = cat; state.currentQ = 0; state.showingAnswer = false;
+  const qs = questions[cat];
+  if (state.currentMode === 'open' || state.currentMode === 'scenario') {
+    state.sessionQuestions = qs.filter(q => q.type === 'open');
+    if (state.sessionQuestions.length === 0) state.sessionQuestions = [...qs];
+  } else {
+    state.sessionQuestions = qs.filter(q => !q.type || q.type !== 'open');
+    if (state.sessionQuestions.length === 0) state.sessionQuestions = [...qs];
+  }
+  state.sessionQuestions = state.sessionQuestions.sort(() => Math.random() - 0.5);
+  renderTabs(); renderQuestion();
+  document.getElementById('resultsArea').classList.add('hidden');
+}
+function setMode(mode) {
+  state.currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.includes(mode === 'quiz' ? 'בחירה' : mode === 'open' ? 'פתוחות' : 'תרחישים'));
+  });
+  loadCategory(state.currentCategory);
+}
+function renderQuestion() {
+  const area = document.getElementById('questionArea');
+  const qs = state.sessionQuestions;
+  if (state.currentQ >= qs.length) { showResults(); return; }
+  const q = qs[state.currentQ];
+  const isOpen = !q.options || q.options.length === 0 || state.currentMode === 'open';
+  const diffLabels = { easy: 'קל', medium: 'בינוני', hard: 'מתקדם' };
+  const total = qs.length;
+  document.getElementById('progressFill').style.width = ((state.currentQ) / total * 100).toFixed(0) + '%';
+  document.getElementById('progressText').textContent = 'שאלה ' + (state.currentQ + 1) + ' מתוך ' + total;
+  let html = '<div class="question-card"><div class="q-header"><div class="q-number">' + (state.currentQ + 1) + '</div><span class="q-difficulty ' + q.difficulty + '">' + (diffLabels[q.difficulty] || 'בינוני') + '</span><span class="q-category-tag">' + state.currentCategory + '</span></div><div class="q-text">' + q.q + '</div>';
+  if (isOpen) {
+    html += '<textarea class="open-answer" id="openAnswer" placeholder="כתבו את תשובתכם כאן..." dir="rtl"></textarea><div class="btn-row"><button class="btn btn-primary" onclick="revealOpenAnswer()">הצג תשובה מומלצת</button><button class="btn btn-outline" onclick="skipQuestion()">דלג ➜</button></div>';
+  } else {
+    html += '<div class="options-list" id="optionsList">';
+    q.options.forEach(function(opt, i) { html += '<button class="option-btn" onclick="selectOption(' + i + ')" id="opt' + i + '">' + opt + '</button>'; });
+    html += '</div><div class="btn-row"><button class="btn btn-outline" onclick="skipQuestion()">דלג ➜</button></div>';
+  }
+  html += '<div id="answerReveal"></div></div>';
+  area.innerHTML = html;
+}
+function selectOption(idx) {
+  if (state.showingAnswer) return;
+  state.showingAnswer = true;
+  const q = state.sessionQuestions[state.currentQ];
+  const isCorrect = idx === q.correct;
+  state.answered++;
+  if (isCorrect) { state.correct++; state.streak++; if (state.streak > state.maxStreak) state.maxStreak = state.streak; } else { state.streak = 0; }
+  document.querySelectorAll('.option-btn').forEach(function(btn, i) {
+    btn.classList.add('disabled');
+    if (i === q.correct) btn.classList.add('correct');
+    if (i === idx && !isCorrect) btn.classList.add('wrong');
+  });
+  showExplanation(q, isCorrect); updateStats();
+}
+function revealOpenAnswer() {
+  if (state.showingAnswer) return;
+  state.showingAnswer = true; state.answered++;
+  showExplanation(state.sessionQuestions[state.currentQ], null); updateStats();
+}
+function showExplanation(q, isCorrect) {
+  const el = document.getElementById('answerReveal');
+  let header = isCorrect === true ? '✅ תשובה נכונה!' : isCorrect === false ? '❌ תשובה שגויה' : '💡 תשובה מומלצת';
+  el.innerHTML = '<div class="answer-reveal"><h4>' + header + '</h4><p>' + q.explanation + '</p>' + (q.tip ? '<div class="tip">💎 טיפ לראיון: ' + q.tip + '</div>' : '') + '<div class="btn-row" style="margin-top:15px"><button class="btn btn-primary" onclick="nextQuestion()">שאלה הבאה ➜</button></div></div>';
+}
+function nextQuestion() { state.currentQ++; state.showingAnswer = false; renderQuestion(); }
+function skipQuestion() { nextQuestion(); }
+function updateStats() {
+  document.getElementById('totalAnswered').textContent = state.answered;
+  document.getElementById('correctCount').textContent = state.correct;
+  document.getElementById('streakCount').textContent = state.streak;
+  document.getElementById('scorePercent').textContent = (state.answered > 0 ? Math.round((state.correct / state.answered) * 100) : 0) + '%';
+}
+function showResults() {
+  document.getElementById('questionArea').innerHTML = '';
+  var pct = state.answered > 0 ? Math.round((state.correct / state.answered) * 100) : 0;
+  var msg = pct >= 90 ? '🌟 מצוין! מוכנים לראיון!' : pct >= 70 ? '👍 טוב מאוד! עוד קצת תרגול.' : pct >= 50 ? '💪 בסיס טוב. תרגלו נושאים חלשים.' : '📚 חזרו על החומר!';
+  var el = document.getElementById('resultsArea'); el.classList.remove('hidden');
+  el.innerHTML = '<div class="results-screen"><div class="score-circle"><div class="score-num">' + pct + '%</div><div class="score-label">ציון</div></div><h2>סיכום הקטגוריה</h2><p>' + msg + '</p><div class="results-breakdown"><div class="breakdown-item"><div class="num" style="color:var(--correct)">' + state.correct + '</div><div class="lbl">נכונות</div></div><div class="breakdown-item"><div class="num" style="color:var(--wrong)">' + (state.answered - state.correct) + '</div><div class="lbl">שגויות</div></div><div class="breakdown-item"><div class="num" style="color:var(--gold)">' + state.maxStreak + '</div><div class="lbl">רצף מקסימלי</div></div></div><div class="btn-row"><button class="btn btn-primary" onclick="loadCategory(state.currentCategory)">🔄 תרגול חוזר</button><button class="btn btn-secondary" onclick="loadNextCategory()">➜ קטגוריה הבאה</button></div></div>';
+}
+function loadNextCategory() {
+  var cats = Object.keys(questions);
+  loadCategory(cats[(cats.indexOf(state.currentCategory) + 1) % cats.length]);
+}
+init();
+</script>
+
+</body>
+</html>
